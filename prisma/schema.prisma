@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  INCOME
+  EXPENSE
+}
+
+enum EntryType {
+  EXPENSE
+  INCOME
+  TRANSFER
+  REVERSAL
+  OPENING
+}
+
+enum EntryStatus {
+  POSTED
+  REVERSED
+}
+
+enum LineDirection {
+  DEBIT
+  CREDIT
+}
+
+enum ReceiptStatus {
+  DRAFT
+  POSTED
+  REJECTED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(255)
+  name         String   @db.VarChar(120)
+  passwordHash String   @map("password_hash")
+  pinHash      String?  @map("pin_hash")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  accounts       Account[]
+  journalEntries JournalEntry[]
+  receipts       Receipt[]
+  budgets        Budget[]
+  auditLogs      AuditLog[]
+
+  @@map("users")
+}
+
+model Account {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  name          String      @db.VarChar(100)
+  slug          String      @db.VarChar(100)
+  type          AccountType
+  currency      String      @default("IDR") @db.Char(3)
+  cachedBalance Decimal     @default(0) @map("cached_balance") @db.Decimal(19, 2)
+  creditLimit   Decimal     @default(0) @map("credit_limit") @db.Decimal(19, 2)
+  isSystem      Boolean     @default(false) @map("is_system")
+  isActive      Boolean     @default(true) @map("is_active")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ledgerLines       LedgerLine[]
+  budgets           Budget[]
+  suggestedReceipts Receipt[]    @relation("SuggestedCategory")
+
+  @@unique([userId, slug])
+  @@index([userId, type])
+  @@map("accounts")
+}
+
+model JournalEntry {
+  id                String      @id @default(uuid()) @db.Uuid
+  userId            String      @map("user_id") @db.Uuid
+  idempotencyKey    String      @map("idempotency_key") @db.VarChar(128)
+  entryType         EntryType   @map("entry_type")
+  status            EntryStatus @default(POSTED)
+  reversedJournalId String?     @unique @map("reversed_journal_id") @db.Uuid
+  description       String?
+  transactionDate   DateTime    @map("transaction_date") @db.Timestamptz
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lines           LedgerLine[]
+  receipt         Receipt?
+  reversedJournal JournalEntry? @relation("JournalReversal", fields: [reversedJournalId], references: [id])
+  reversalEntry   JournalEntry? @relation("JournalReversal")
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, transactionDate(sort: Desc)])
+  @@map("journal_entries")
+}
+
+model LedgerLine {
+  id             String        @id @default(uuid()) @db.Uuid
+  journalEntryId String        @map("journal_entry_id") @db.Uuid
+  accountId      String        @map("account_id") @db.Uuid
+  direction      LineDirection
+  amount         Decimal       @db.Decimal(19, 2)
+  memo           String?       @db.VarChar(255)
+
+  journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  account      Account      @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([journalEntryId])
+  @@index([accountId])
+  @@map("ledger_lines")
+}
+
+model Receipt {
+  id                  String        @id @default(uuid()) @db.Uuid
+  userId              String        @map("user_id") @db.Uuid
+  journalEntryId      String?       @unique @map("journal_entry_id") @db.Uuid
+  filePath            String        @map("file_path")
+  fileHash            String        @map("file_hash") @db.VarChar(64)
+  mimeType            String        @map("mime_type") @db.VarChar(64)
+  merchantName        String?       @map("merchant_name") @db.VarChar(200)
+  transactionDate     DateTime?     @map("transaction_date") @db.Timestamptz
+  subtotal            Decimal?      @db.Decimal(19, 2)
+  taxAmount           Decimal?      @map("tax_amount") @db.Decimal(19, 2)
+  serviceCharge       Decimal?      @map("service_charge") @db.Decimal(19, 2)
+  discountAmount      Decimal?      @map("discount_amount") @db.Decimal(19, 2)
+  extractedTotal      Decimal?      @map("extracted_total") @db.Decimal(19, 2)
+  suggestedCategoryId String?       @map("suggested_category_id") @db.Uuid
+  confidenceScore     Float?        @map("confidence_score")
+  summaryText         String?       @map("summary_text")
+  needsManualCheck    Boolean       @default(false) @map("needs_manual_check")
+  status              ReceiptStatus @default(DRAFT)
+  rawExtraction       Json?         @map("raw_extraction")
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  journalEntry      JournalEntry? @relation(fields: [journalEntryId], references: [id])
+  suggestedCategory Account?      @relation("SuggestedCategory", fields: [suggestedCategoryId], references: [id])
+  items             ReceiptItem[]
+
+  @@index([userId, fileHash])
+  @@index([userId, status])
+  @@map("receipts")
+}
+
+model ReceiptItem {
+  id         String  @id @default(uuid()) @db.Uuid
+  receiptId  String  @map("receipt_id") @db.Uuid
+  itemName   String  @map("item_name") @db.VarChar(200)
+  quantity   Int     @default(1)
+  unitPrice  Decimal @map("unit_price") @db.Decimal(19, 2)
+  totalPrice Decimal @map("total_price") @db.Decimal(19, 2)
+
+  receipt Receipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+
+  @@index([receiptId])
+  @@map("receipt_items")
+}
+
+model Budget {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @map("user_id") @db.Uuid
+  categoryAccountId String   @map("category_account_id") @db.Uuid
+  periodMonth       String   @map("period_month") @db.Char(7) // Format: YYYY-MM
+  limitAmount       Decimal  @map("limit_amount") @db.Decimal(19, 2)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  user            User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryAccount Account @relation(fields: [categoryAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, categoryAccountId, periodMonth])
+  @@map("budgets")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(60)
+  entityId   String?  @map("entity_id") @db.VarChar(100)
+  metadata   Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  userAgent  String?  @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
