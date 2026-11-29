@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   LogOut,
 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { apiRequest } from "@/lib/api-client";
 
 const NAV_ITEMS = [
@@ -45,9 +46,11 @@ export function AppShell({
       {/* Desktop Sidebar — Deep British Racing Green */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#073829] text-[#F7F5F0] border-r border-[#0B4F3A] shrink-0">
         <div className="p-5 border-b border-white/10 flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#B08D57]/20 border border-[#B08D57]/60 flex items-center justify-center font-serif text-[#E7CFA1] font-semibold text-base">
-            S
-          </div>
+          <BrandLogo
+            size={38}
+            framed={false}
+            className="border border-[#B08D57]/60"
+          />
           <div>
             <p className="font-serif text-lg font-semibold text-white leading-none">
               SakuLedger
@@ -115,9 +118,11 @@ export function AppShell({
       {/* Mobile Header */}
       <header className="lg:hidden sticky top-0 z-30 bg-[#073829] text-[#F7F5F0] px-4 py-3 flex items-center justify-between border-b border-[#0B4F3A]">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 bg-[#B08D57]/20 border border-[#B08D57]/60 flex items-center justify-center font-serif text-[#E7CFA1] font-semibold text-sm">
-            S
-          </div>
+          <BrandLogo
+            size={30}
+            framed={false}
+            className="border border-[#B08D57]/60"
+          />
           <span className="font-serif text-base font-semibold">SakuLedger</span>
         </div>
         <button

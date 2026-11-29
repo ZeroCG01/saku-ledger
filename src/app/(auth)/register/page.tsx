@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 
 export default function RegisterPage() {
@@ -39,9 +40,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="w-8 h-8 bg-[#0B4F3A] text-[#F7F5F0] flex items-center justify-center font-serif font-semibold text-base">
-              S
-            </span>
+            <BrandLogo size={36} />
             <span className="font-serif text-xl font-semibold text-[#111315]">
               SakuLedger
             </span>

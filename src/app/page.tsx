@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { LandingLedgerDemo } from "@/components/LandingLedgerDemo";
 
 const SPECIFICATIONS = [
@@ -55,9 +56,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 bg-[#F7F5F0]/90 backdrop-blur-sm border-b border-[#E2DDD3]">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3 group">
-            <span className="w-8 h-8 bg-[#0B4F3A] text-[#F7F5F0] flex items-center justify-center font-serif font-semibold text-base tracking-tight">
-              S
-            </span>
+            <BrandLogo size={36} />
             <div className="leading-none">
               <span className="font-serif text-xl font-semibold tracking-tight text-[#111315]">
                 SakuLedger
@@ -307,14 +306,17 @@ export default function HomePage() {
       {/* Editorial Footer */}
       <footer className="bg-[#F7F5F0] border-t border-[#E2DDD3]">
         <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#575A58]">
-          <div className="space-y-1">
-            <p className="font-serif text-base font-semibold text-[#111315]">
-              SakuLedger
-            </p>
-            <p>
-              Next.js App Router • TypeScript • Supabase PostgreSQL • Prisma •
-              Gemini Vision AI
-            </p>
+          <div className="flex items-center gap-3">
+            <BrandLogo size={32} />
+            <div className="space-y-0.5">
+              <p className="font-serif text-base font-semibold text-[#111315] leading-none">
+                SakuLedger
+              </p>
+              <p>
+                Next.js App Router • TypeScript • Supabase PostgreSQL • Prisma •
+                Gemini Vision AI
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-5 font-mono text-[11px]">
             <a

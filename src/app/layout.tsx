@@ -37,9 +37,13 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased min-h-screen bg-[#F7F5F0] text-[#111315] font-sans selection:bg-[#0B4F3A] selection:text-[#F7F5F0]">
+      <body
+        suppressHydrationWarning
+        className="antialiased min-h-screen bg-[#F7F5F0] text-[#111315] font-sans selection:bg-[#0B4F3A] selection:text-[#F7F5F0]"
+      >
         {children}
       </body>
     </html>
