@@ -99,11 +99,14 @@ export default function WalletsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="border-b border-[#E2DDD3] pb-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+          Chart of Accounts
+        </p>
+        <h1 className="font-serif text-3xl font-medium text-[#111315]">
           Dompet & Chart of Accounts (CoA)
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#575A58]">
           Kelola rekening bank, e-wallet, kartu kredit, serta kategori pemasukan
           dan pengeluaran. Saldo hanya berubah lewat jurnal double-entry.
         </p>
@@ -206,7 +209,7 @@ export default function WalletsPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-white transition"
+            className="bg-[#0B4F3A] hover:bg-[#073829] disabled:opacity-50 px-5 py-2 text-sm font-semibold text-[#F7F5F0] transition"
           >
             {submitting ? "Menyimpan..." : "Simpan Akun"}
           </button>

@@ -247,12 +247,15 @@ export default function TransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E2DDD3] pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+            General Ledger
+          </p>
+          <h1 className="font-serif text-3xl font-medium text-[#111315]">
             Ledger & Mutasi Transaksi
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#575A58]">
             Buku besar double-entry immutable — mendukung split kategori,
             transfer + biaya admin, idempotency, dan reversal.
           </p>
@@ -261,7 +264,7 @@ export default function TransactionsPage() {
           type="month"
           value={month}
           onChange={(e) => setMonth(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800"
+          className="border border-[#D8D1C4] bg-white px-3 py-2 text-sm font-medium text-[#111315]"
         />
       </div>
 
@@ -295,10 +298,10 @@ export default function TransactionsPage() {
                   setTab(item.id);
                   setPendingIdemKey(generateIdempotencyKey());
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold transition ${
                   tab === item.id
-                    ? "bg-slate-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-[#073829] text-[#F7F5F0]"
+                    : "bg-[#F7F5F0] text-[#575A58] hover:bg-[#EFEBE2]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -534,7 +537,7 @@ export default function TransactionsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-5 py-2.5 text-sm font-semibold text-white transition"
+              className="bg-[#0B4F3A] hover:bg-[#073829] disabled:opacity-50 px-5 py-2.5 text-sm font-semibold text-[#F7F5F0] transition"
             >
               {submitting ? "Memposting ke Ledger..." : "Posting Transaksi"}
             </button>

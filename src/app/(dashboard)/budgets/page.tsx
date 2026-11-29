@@ -85,10 +85,15 @@ export default function BudgetsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E2DDD3] pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Budget Bulanan</h1>
-          <p className="text-sm text-slate-500">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+            Monthly Controls
+          </p>
+          <h1 className="font-serif text-3xl font-medium text-[#111315]">
+            Budget Bulanan
+          </h1>
+          <p className="text-sm text-[#575A58]">
             Atur batas pengeluaran per kategori — warna otomatis berubah saat
             mendekati 75% (Peringatan) atau ≥ 100% (Overbudget).
           </p>
@@ -97,7 +102,7 @@ export default function BudgetsPage() {
           type="month"
           value={month}
           onChange={(e) => setMonth(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800"
+          className="border border-[#D8D1C4] bg-white px-3 py-2 text-sm font-medium text-[#111315]"
         />
       </div>
 

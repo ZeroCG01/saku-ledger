@@ -114,11 +114,14 @@ export default function SecurityPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="border-b border-[#E2DDD3] pb-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+          Governance & Audit
+        </p>
+        <h1 className="font-serif text-3xl font-medium text-[#111315]">
           Keamanan, Rekonsiliasi & Audit Trail
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#575A58]">
           Kontrol keamanan bergaya perbankan: PIN transaksi untuk aksi sensitif,
           verifikasi keseimbangan buku besar, dan jejak audit permanen.
         </p>
@@ -199,7 +202,7 @@ export default function SecurityPage() {
           <button
             type="submit"
             disabled={savingPin}
-            className="rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-white transition"
+            className="bg-[#0B4F3A] hover:bg-[#073829] disabled:opacity-50 px-4 py-2 text-sm font-semibold text-[#F7F5F0] transition"
           >
             {savingPin
               ? "Menyimpan..."
@@ -226,7 +229,7 @@ export default function SecurityPage() {
             type="button"
             disabled={reconciling}
             onClick={handleRunReconcile}
-            className="rounded-xl bg-slate-900 hover:bg-slate-700 disabled:opacity-50 px-4 py-2 text-sm font-semibold text-white transition"
+            className="bg-[#073829] hover:bg-[#0B4F3A] disabled:opacity-50 px-4 py-2 text-sm font-semibold text-[#F7F5F0] transition"
           >
             {reconciling ? "Menjalankan Rekonsiliasi..." : "Jalankan Rekonsiliasi Sekarang"}
           </button>

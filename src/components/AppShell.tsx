@@ -41,23 +41,27 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-slate-950 text-slate-100 border-r border-slate-800 shrink-0">
-        <div className="p-5 border-b border-slate-800 flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">
-            SL
+    <div className="min-h-screen bg-[#F7F5F0] text-[#111315] flex flex-col lg:flex-row">
+      {/* Desktop Sidebar — Deep British Racing Green */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-[#073829] text-[#F7F5F0] border-r border-[#0B4F3A] shrink-0">
+        <div className="p-5 border-b border-white/10 flex items-center gap-3">
+          <div className="w-9 h-9 bg-[#B08D57]/20 border border-[#B08D57]/60 flex items-center justify-center font-serif text-[#E7CFA1] font-semibold text-base">
+            S
           </div>
           <div>
-            <p className="font-bold text-white leading-none">SakuLedger</p>
-            <p className="text-[11px] text-slate-400 mt-1">Mini Core Banking</p>
+            <p className="font-serif text-lg font-semibold text-white leading-none">
+              SakuLedger
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C5B08B] mt-1">
+              Core Personal Ledger
+            </p>
           </div>
         </div>
 
-        <div className="p-3">
+        <div className="p-3.5">
           <Link
             href="/scan"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-4 py-2.5 transition"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#F7F5F0] hover:bg-white text-[#073829] font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition"
           >
             <ScanLine className="w-4 h-4" />
             Scan Struk Cepat
@@ -73,28 +77,34 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition border-l-2 ${
                   active
-                    ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                    ? "bg-[#0B4F3A] text-white border-[#D4B47C]"
+                    : "border-transparent text-[#C7D8D1] hover:bg-[#0B4F3A]/60 hover:text-white"
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    active ? "text-[#E7CFA1]" : "text-[#9AB5AA]"
+                  }`}
+                />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800 space-y-3">
+        <div className="p-4 border-t border-white/10 space-y-3">
           <div className="min-w-0">
             <p className="text-sm font-medium text-white truncate">{userName}</p>
-            <p className="text-xs text-slate-400 truncate">{userEmail}</p>
+            <p className="font-mono text-[11px] text-[#A9C2B8] truncate">
+              {userEmail}
+            </p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 hover:border-slate-500 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white transition"
+            className="w-full inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 px-3 py-2 text-xs font-medium text-[#D4DFDA] hover:text-white transition"
           >
             <LogOut className="w-3.5 h-3.5" />
             Keluar
@@ -103,17 +113,17 @@ export function AppShell({
       </aside>
 
       {/* Mobile Header */}
-      <header className="lg:hidden sticky top-0 z-30 bg-slate-950 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-xs">
-            SL
+      <header className="lg:hidden sticky top-0 z-30 bg-[#073829] text-[#F7F5F0] px-4 py-3 flex items-center justify-between border-b border-[#0B4F3A]">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 bg-[#B08D57]/20 border border-[#B08D57]/60 flex items-center justify-center font-serif text-[#E7CFA1] font-semibold text-sm">
+            S
           </div>
-          <span className="font-semibold text-sm">SakuLedger</span>
+          <span className="font-serif text-base font-semibold">SakuLedger</span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs text-[#D4DFDA] hover:text-white"
         >
           <LogOut className="w-3.5 h-3.5" />
           Keluar
@@ -126,7 +136,7 @@ export function AppShell({
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-6 gap-0.5 shadow-lg">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#D8D1C4] px-1 py-1.5 grid grid-cols-6 gap-0.5 shadow-lg">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
@@ -135,8 +145,10 @@ export function AppShell({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium ${
-                active ? "text-emerald-600 bg-emerald-50" : "text-slate-500"
+              className={`flex flex-col items-center justify-center py-1 text-[10px] font-medium ${
+                active
+                  ? "text-[#0B4F3A] bg-[#F7F5F0] border-t-2 border-[#0B4F3A]"
+                  : "text-[#575A58]"
               }`}
             >
               <Icon className="w-4 h-4 mb-0.5" />

@@ -80,14 +80,14 @@ interface ReconcileReport {
 }
 
 const CHART_COLORS = [
-  "#10b981",
-  "#0ea5e9",
-  "#f59e0b",
-  "#6366f1",
-  "#ec4899",
-  "#14b8a6",
-  "#f97316",
-  "#8b5cf6",
+  "#0B4F3A",
+  "#B08D57",
+  "#1E3A5F",
+  "#8F2D2D",
+  "#4A6B5D",
+  "#8A6D3B",
+  "#2F4858",
+  "#6B5B7B",
 ];
 
 export default function DashboardPage() {
@@ -141,12 +141,15 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2DDD3] pb-5">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+            Financial Statement
+          </p>
+          <h1 className="font-serif text-3xl font-medium text-[#111315]">
             Dashboard Keuangan
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#575A58]">
             Ringkasan kekayaan bersih, arus kas, dan pengeluaran per kategori
           </p>
         </div>
@@ -155,27 +158,27 @@ export default function DashboardPage() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:outline-none"
+            className="border border-[#D8D1C4] bg-white px-3 py-2 text-sm font-medium text-[#111315] focus:border-[#0B4F3A] focus:outline-none"
           />
           <button
             type="button"
             onClick={handleReconcile}
             disabled={reconciling}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 transition"
+            className="inline-flex items-center gap-1.5 border border-[#D8D1C4] bg-white hover:bg-[#FBF9F5] px-3.5 py-2 text-sm font-medium text-[#111315] transition"
           >
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-[#0B4F3A]" />
             {reconciling ? "Memeriksa..." : "Cek Rekonsiliasi"}
           </button>
           <a
             href={`/api/v1/reports/export?month=${encodeURIComponent(month)}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 transition"
+            className="inline-flex items-center gap-1.5 border border-[#D8D1C4] bg-white hover:bg-[#FBF9F5] px-3.5 py-2 text-sm font-medium text-[#111315] transition"
           >
             <Download className="w-4 h-4" />
             Export CSV
           </a>
           <Link
             href="/scan"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white transition"
+            className="inline-flex items-center gap-1.5 bg-[#0B4F3A] hover:bg-[#073829] px-4 py-2 text-sm font-semibold text-[#F7F5F0] transition"
           >
             <ScanLine className="w-4 h-4" />
             Scan Struk
@@ -235,29 +238,29 @@ export default function DashboardPage() {
         <>
           {/* KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div className="rounded-2xl border border-slate-200 bg-slate-950 text-white p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="border border-[#0B4F3A] bg-[#073829] text-[#F7F5F0] p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#E7CFA1]">
                 <span>Kekayaan Bersih (Net Worth)</span>
-                <Wallet className="w-4 h-4 text-emerald-400" />
+                <Wallet className="w-4 h-4 text-[#E7CFA1]" />
               </div>
-              <p className="text-2xl font-bold tabular-nums">
+              <p className="font-serif text-2xl font-semibold tabular-nums text-white">
                 {formatIDR(summary.netWorth)}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#C7D8D1]">
                 Aset {formatCompactIDR(summary.totalAssets)} • Kewajiban{" "}
                 {formatCompactIDR(summary.totalLiabilities)}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="border border-[#D8D1C4] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#575A58]">
                 <span>Pemasukan ({summary.month})</span>
-                <TrendingUp className="w-4 h-4 text-emerald-600" />
+                <TrendingUp className="w-4 h-4 text-[#0B4F3A]" />
               </div>
-              <p className="text-2xl font-bold text-slate-900 tabular-nums">
+              <p className="font-serif text-2xl font-semibold text-[#111315] tabular-nums">
                 {formatIDR(summary.totalIncome)}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#575A58]">
                 {summary.momIncomeChangePct !== null
                   ? `${summary.momIncomeChangePct >= 0 ? "+" : ""}${
                       summary.momIncomeChangePct
@@ -266,15 +269,15 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="border border-[#D8D1C4] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#575A58]">
                 <span>Pengeluaran ({summary.month})</span>
-                <TrendingDown className="w-4 h-4 text-rose-600" />
+                <TrendingDown className="w-4 h-4 text-[#8F2D2D]" />
               </div>
-              <p className="text-2xl font-bold text-slate-900 tabular-nums">
+              <p className="font-serif text-2xl font-semibold text-[#111315] tabular-nums">
                 {formatIDR(summary.totalExpense)}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#575A58]">
                 {summary.momExpenseChangePct !== null
                   ? `${summary.momExpenseChangePct >= 0 ? "+" : ""}${
                       summary.momExpenseChangePct
@@ -283,27 +286,27 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="border border-[#D8D1C4] bg-white p-5 space-y-2">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#575A58]">
                 <span>Arus Kas Bersih</span>
                 <span
-                  className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  className={`font-mono text-[10px] font-semibold px-2 py-0.5 ${
                     summary.netCashflow >= 0
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-rose-100 text-rose-700"
+                      ? "bg-[#E6F2EE] text-[#0B4F3A]"
+                      : "bg-[#FBEAEA] text-[#8F2D2D]"
                   }`}
                 >
-                  {summary.netCashflow >= 0 ? "Surplus" : "Defisit"}
+                  {summary.netCashflow >= 0 ? "SURPLUS" : "DEFISIT"}
                 </span>
               </div>
               <p
-                className={`text-2xl font-bold tabular-nums ${
-                  summary.netCashflow >= 0 ? "text-emerald-700" : "text-rose-700"
+                className={`font-serif text-2xl font-semibold tabular-nums ${
+                  summary.netCashflow >= 0 ? "text-[#0B4F3A]" : "text-[#8F2D2D]"
                 }`}
               >
                 {formatIDR(summary.netCashflow)}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#575A58]">
                 Pemasukan dikurangi pengeluaran bulan ini
               </p>
             </div>
@@ -339,16 +342,16 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="expense"
                       name="Pengeluaran"
-                      stroke="#e11d48"
-                      fill="#ffe4e6"
+                      stroke="#8F2D2D"
+                      fill="#F6E4E4"
                       strokeWidth={2}
                     />
                     <Area
                       type="monotone"
                       dataKey="income"
                       name="Pemasukan"
-                      stroke="#059669"
-                      fill="#d1fae5"
+                      stroke="#0B4F3A"
+                      fill="#DCECE6"
                       strokeWidth={2}
                     />
                   </AreaChart>

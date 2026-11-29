@@ -249,11 +249,14 @@ export default function ScanReceiptPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="border-b border-[#E2DDD3] pb-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B] font-semibold">
+          Document Intelligence
+        </p>
+        <h1 className="font-serif text-3xl font-medium text-[#111315]">
           Smart Receipt Scanner
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#575A58]">
           Unggah atau foto struk belanja — Gemini AI otomatis mengekstrak
           merchant, rincian item, total, dan merangkum kategorinya sebelum
           diposting ke buku besar.
@@ -272,8 +275,8 @@ export default function ScanReceiptPage() {
       )}
 
       {/* Upload Box */}
-      <div className="rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/40 p-6 text-center space-y-3">
-        <div className="mx-auto w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+      <div className="border border-dashed border-[#0B4F3A]/45 bg-white p-6 text-center space-y-3">
+        <div className="mx-auto w-12 h-12 bg-[#0B4F3A]/10 text-[#0B4F3A] flex items-center justify-center">
           {scanning ? (
             <RefreshCw className="w-6 h-6 animate-spin" />
           ) : (
@@ -281,19 +284,19 @@ export default function ScanReceiptPage() {
           )}
         </div>
         <div className="space-y-1">
-          <p className="font-semibold text-slate-900">
+          <p className="font-serif text-lg font-semibold text-[#111315]">
             {scanning
               ? "Membaca & meringkas struk dengan Gemini AI..."
               : "Foto atau Unggah Struk Belanja Anda"}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#575A58]">
             Format JPG, PNG, atau WebP (maks. 5 MB) • Dilengkapi validasi magic
             bytes & deteksi struk duplikat
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3 pt-1">
-          <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2.5 transition">
+          <label className="cursor-pointer inline-flex items-center gap-2 bg-[#0B4F3A] hover:bg-[#073829] text-[#F7F5F0] text-sm font-semibold px-5 py-2.5 transition">
             <Camera className="w-4 h-4" />
             {scanning ? "Memproses..." : "Pilih / Foto Struk"}
             <input
@@ -312,19 +315,19 @@ export default function ScanReceiptPage() {
       {activeReceipt && activeReceipt.status === "DRAFT" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-5 shadow-sm">
           {/* AI Summary Banner */}
-          <div className="rounded-xl bg-slate-950 text-white p-4 space-y-2">
+          <div className="bg-[#073829] text-[#F7F5F0] p-4 space-y-2 border-l-4 border-[#B08D57]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#E7CFA1]">
                 <Sparkles className="w-3.5 h-3.5" />
                 Ringkasan Otomatis Struk
               </span>
               {activeReceipt.confidenceScore !== null && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200">
+                <span className="font-mono text-[11px] px-2.5 py-0.5 bg-[#0B4F3A] text-[#F7F5F0]">
                   Keyakinan AI: {Math.round(activeReceipt.confidenceScore * 100)}%
                 </span>
               )}
             </div>
-            <p className="text-sm leading-relaxed text-slate-100">
+            <p className="text-sm leading-relaxed text-white">
               {activeReceipt.summaryText ||
                 "Silakan periksa dan lengkapi detail pengeluaran di bawah ini."}
             </p>
@@ -560,7 +563,7 @@ export default function ScanReceiptPage() {
                 <button
                   type="submit"
                   disabled={posting}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-5 py-2 text-sm font-semibold text-white transition"
+                  className="inline-flex items-center gap-1.5 bg-[#0B4F3A] hover:bg-[#073829] disabled:opacity-50 px-5 py-2 text-sm font-semibold text-[#F7F5F0] transition"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   {posting ? "Memposting..." : "Konfirmasi & Posting ke Ledger"}

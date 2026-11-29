@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 
 export default function RegisterPage() {
@@ -35,92 +35,114 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-7 space-y-6 shadow-2xl">
-        <div className="space-y-2 text-center">
-          <div className="mx-auto w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">Buat Akun SakuLedger</h1>
-          <p className="text-sm text-slate-400">
-            Kategori standar & Chart of Accounts otomatis disiapkan untuk Anda
-          </p>
+    <main className="min-h-screen bg-[#F7F5F0] text-[#111315] flex flex-col items-center justify-center p-5">
+      <div className="w-full max-w-md space-y-6">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="w-8 h-8 bg-[#0B4F3A] text-[#F7F5F0] flex items-center justify-center font-serif font-semibold text-base">
+              S
+            </span>
+            <span className="font-serif text-xl font-semibold text-[#111315]">
+              SakuLedger
+            </span>
+          </Link>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6D3B]">
+            New Ledger Account
+          </span>
         </div>
 
-        {error && (
-          <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="bg-white border border-[#D8D1C4] border-t-2 border-t-[#0B4F3A] p-7 sm:p-8 space-y-6 shadow-[0_20px_50px_-30px_rgba(17,19,21,0.16)]">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-slate-300" htmlFor="name">
-              Nama Lengkap
-            </label>
-            <input
-              id="name"
-              type="text"
-              required
-              minLength={2}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Muhammad Alif"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
+            <h1 className="font-serif text-3xl font-medium text-[#111315]">
+              Buka Buku Besar Baru
+            </h1>
+            <p className="text-sm text-[#575A58]">
+              Chart of Accounts & kategori standar Indonesia otomatis disiapkan
+              untuk akun Anda.
+            </p>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-slate-300" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="nama@email.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
-          </div>
+          {error && (
+            <div className="border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]">
+              {error}
+            </div>
+          )}
 
-          <div className="space-y-1.5">
-            <label
-              className="text-xs font-medium text-slate-300"
-              htmlFor="password"
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label
+                className="font-mono text-[11px] uppercase tracking-wider text-[#575A58]"
+                htmlFor="name"
+              >
+                Nama Lengkap
+              </label>
+              <input
+                id="name"
+                type="text"
+                required
+                minLength={2}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Muhammad Alif"
+                className="w-full border border-[#D8D1C4] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#111315] placeholder-[#9B9993] focus:border-[#0B4F3A] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                className="font-mono text-[11px] uppercase tracking-wider text-[#575A58]"
+                htmlFor="email"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="nama@email.com"
+                className="w-full border border-[#D8D1C4] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#111315] placeholder-[#9B9993] focus:border-[#0B4F3A] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                className="font-mono text-[11px] uppercase tracking-wider text-[#575A58]"
+                htmlFor="password"
+              >
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimal 8 karakter"
+                className="w-full border border-[#D8D1C4] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#111315] placeholder-[#9B9993] focus:border-[#0B4F3A] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#0B4F3A] hover:bg-[#073829] disabled:opacity-50 px-4 py-3 text-sm font-semibold text-[#F7F5F0] transition"
             >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimal 8 karakter"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
-          </div>
+              {loading ? "Menyiapkan buku besar..." : "Daftar & Masuk"}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+        </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 px-4 py-2.5 text-sm font-semibold text-slate-950 transition"
-          >
-            {loading ? "Menyiapkan buku besar..." : "Daftar & Masuk"}
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-sm text-[#575A58]">
           Sudah punya akun?{" "}
           <Link
             href="/login"
-            className="text-emerald-400 hover:text-emerald-300 font-medium"
+            className="text-[#0B4F3A] hover:underline font-semibold"
           >
             Masuk di sini
           </Link>
