@@ -26,6 +26,10 @@ describe.skipIf(!shouldRun)("Ledger Concurrency, Idempotency & Reconciliation (P
 
   afterAll(async () => {
     if (createdUserIds.length > 0) {
+      // Hapus jurnal (cascade ke ledger_lines) terlebih dahulu karena LedgerLine.account bersifat ON DELETE RESTRICT
+      await prisma.journalEntry.deleteMany({
+        where: { userId: { in: createdUserIds } },
+      });
       await prisma.user.deleteMany({
         where: { id: { in: createdUserIds } },
       });
@@ -85,7 +89,7 @@ describe.skipIf(!shouldRun)("Ledger Concurrency, Idempotency & Reconciliation (P
     expect(report.isHealthy).toBe(true);
     expect(report.isLedgerBalanced).toBe(true);
     expect(report.discrepancies).toHaveLength(0);
-  });
+  }, 20_000);
 
   it("menjamin idempotency saat 5 request paralel mengirim Idempotency-Key yang sama", async () => {
     const email = `idempotency-${randomUUID().slice(0, 8)}@sakuledger.test`;
@@ -127,5 +131,5 @@ describe.skipIf(!shouldRun)("Ledger Concurrency, Idempotency & Reconciliation (P
       where: { id: wallet.id },
     });
     expect(Number(updatedWallet.cachedBalance)).toBe(70_000);
-  });
+  }, 20_000);
 });

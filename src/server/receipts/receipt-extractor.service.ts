@@ -167,7 +167,11 @@ export async function extractReceiptWithGemini(params: {
     };
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen";
+  const primaryModel = process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen";
+  const modelCandidates = Array.from(
+    new Set([primaryModel, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
+  );
+
   const categoryListText = params.categories
     .map((c) => `- ${c.slug} (${c.name})`)
     .join("\n");
@@ -186,84 +190,98 @@ export async function extractReceiptWithGemini(params: {
 
   const base64Image = params.imageBuffer.toString("base64");
   const ai = new GoogleGenAI({ apiKey });
-
   const timeoutMs = 15_000;
-  let timer: ReturnType<typeof setTimeout> | undefined;
 
-  try {
-    const timeoutPromise = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error("GEMINI_TIMEOUT")), timeoutMs);
-    });
+  let lastError: unknown = null;
 
-    const interactionPromise = ai.interactions.create({
-      model,
-      store: false,
-      input: [
-        {
+  for (const model of modelCandidates) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("GEMINI_TIMEOUT")), timeoutMs);
+      });
+
+      const interactionPromise = ai.interactions.create({
+        model,
+        store: false,
+        input: [
+          {
+            type: "text",
+            text: prompt,
+          },
+          {
+            type: "image",
+            data: base64Image,
+            mime_type: params.mimeType,
+          },
+        ],
+        response_format: {
           type: "text",
-          text: prompt,
+          mime_type: "application/json",
+          schema: RECEIPT_JSON_SCHEMA,
         },
-        {
-          type: "image",
-          data: base64Image,
-          mime_type: params.mimeType,
-        },
-      ],
-      response_mime_type: "application/json",
-      response_format: RECEIPT_JSON_SCHEMA,
-    });
+      });
 
-    const interaction = await Promise.race([interactionPromise, timeoutPromise]);
-    if (timer) clearTimeout(timer);
+      const interaction = await Promise.race([
+        interactionPromise,
+        timeoutPromise,
+      ]);
+      if (timer) clearTimeout(timer);
 
-    const rawText = extractTextFromInteraction(interaction);
-    if (!rawText) {
+      const rawText = extractTextFromInteraction(interaction);
+      if (!rawText) {
+        lastError = new Error("EMPTY_AI_RESPONSE");
+        continue;
+      }
+
+      const parsedJson = JSON.parse(stripMarkdownFences(rawText));
+      const validated = rawReceiptExtractionSchema.parse(parsedJson);
+
       return {
-        extraction: createEmptyExtraction(
-          "Respons AI kosong. Gambar struk tetap tersimpan — silakan lengkapi secara manual."
-        ),
-        fallbackUsed: true,
-        fallbackReason: "PARSE_ERROR",
+        extraction: validated,
+        fallbackUsed: false,
       };
+    } catch (error) {
+      if (timer) clearTimeout(timer);
+      lastError = error;
+      logger.warn("Gemini model attempt failed, trying fallback model if available", {
+        requestId: params.requestId,
+        model,
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
     }
-
-    const parsedJson = JSON.parse(stripMarkdownFences(rawText));
-    const validated = rawReceiptExtractionSchema.parse(parsedJson);
-
-    return {
-      extraction: validated,
-      fallbackUsed: false,
-    };
-  } catch (error) {
-    if (timer) clearTimeout(timer);
-
-    const message = error instanceof Error ? error.message : String(error);
-    let fallbackReason: ExtractionFallbackReason = "PROVIDER_ERROR";
-    let userMessage =
-      "Pembacaan otomatis sedang terkendala. Gambar struk tersimpan — silakan isi nominal & kategori secara manual.";
-
-    if (message === "GEMINI_TIMEOUT") {
-      fallbackReason = "TIMEOUT";
-      userMessage =
-        "Pembacaan struk melebihi batas waktu. Gambar tersimpan — silakan lengkapi detail secara manual.";
-    } else if (message.includes("429") || message.toLowerCase().includes("quota")) {
-      fallbackReason = "RATE_LIMITED";
-      userMessage =
-        "Kuota gratis Gemini API sedang penuh sementara. Gambar tersimpan — silakan input manual.";
-    } else if (error instanceof SyntaxError) {
-      fallbackReason = "PARSE_ERROR";
-    }
-
-    logger.warn("Gemini receipt extraction fallback triggered", {
-      requestId: params.requestId,
-      fallbackReason,
-      errorMessage: message,
-    });
-
-    return {
-      extraction: createEmptyExtraction(userMessage),
-      fallbackUsed: true,
-      fallbackReason,
-    };
   }
+
+  const message =
+    lastError instanceof Error ? lastError.message : String(lastError ?? "");
+  let fallbackReason: ExtractionFallbackReason = "PROVIDER_ERROR";
+  let userMessage =
+    "Pembacaan otomatis sedang terkendala. Gambar struk tersimpan — silakan isi nominal & kategori secara manual.";
+
+  if (message === "GEMINI_TIMEOUT") {
+    fallbackReason = "TIMEOUT";
+    userMessage =
+      "Pembacaan struk melebihi batas waktu. Gambar tersimpan — silakan lengkapi detail secara manual.";
+  } else if (
+    message.includes("429") ||
+    message.toLowerCase().includes("quota")
+  ) {
+    fallbackReason = "RATE_LIMITED";
+    userMessage =
+      "Kuota gratis Gemini API sedang penuh sementara. Gambar tersimpan — silakan input manual.";
+  } else if (lastError instanceof SyntaxError || message === "EMPTY_AI_RESPONSE") {
+    fallbackReason = "PARSE_ERROR";
+  }
+
+  logger.warn("All Gemini receipt extraction models failed, using manual fallback", {
+    requestId: params.requestId,
+    fallbackReason,
+    errorMessage: message,
+  });
+
+  return {
+    extraction: createEmptyExtraction(userMessage),
+    fallbackUsed: true,
+    fallbackReason,
+  };
 }

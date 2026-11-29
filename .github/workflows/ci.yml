@@ -1,0 +1,45 @@
+name: CI — Lint, Typecheck, Tests & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Prisma schema & generate client
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/sakuledger?pgbouncer=true"
+          DIRECT_URL: "postgresql://postgres:postgres@localhost:5432/sakuledger"
+        run: |
+          npx prisma validate
+          npx prisma generate
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests (Vitest)
+        run: npm test
+
+      - name: Production Next.js build & ESLint
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/sakuledger?pgbouncer=true"
+          DIRECT_URL: "postgresql://postgres:postgres@localhost:5432/sakuledger"
+          JWT_SECRET: "ci-build-only-placeholder-secret-at-least-32-chars"
+        run: npm run build
